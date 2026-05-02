@@ -1,0 +1,22 @@
+# Node.js dependencies
+node_modules/
+npm-debug.log
+
+# Build artifacts
+target/
+dist/
+*.zip
+
+# Sensitive local configurations
+config.json
+.env
+auth.json
+token.dat
+
+# IDE specific
+.vscode/
+.idea/
+*.swp
+
+# OS generated files
+.DS_Store

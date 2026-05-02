@@ -1,0 +1,7 @@
+<AssignMessage name="AM-RetryFlag">
+  <Set>
+    <Variables>
+      <Variable name="flow.retry">0</Variable>
+    </Variables>
+  </Set>
+</AssignMessage>

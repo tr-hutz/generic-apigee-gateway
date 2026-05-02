@@ -1,0 +1,10 @@
+<AssignMessage name="AM-InjectToken">
+  <Set>
+    <Headers>
+      <Header name="Authorization">
+        Bearer {flow.final_token}{flow.access_token}
+      </Header>
+    </Headers>
+  </Set>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+</AssignMessage>

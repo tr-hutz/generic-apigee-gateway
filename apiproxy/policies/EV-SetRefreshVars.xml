@@ -1,0 +1,14 @@
+<ExtractVariables name="EV-SetRefreshVars">
+  <Source>refreshResponse</Source>
+  <JSONPayload>
+    <Variable name="flow.access_token">
+      <JSONPath>$.access_token</JSONPath>
+    </Variable>
+    <Variable name="flow.refresh_token">
+      <JSONPath>$.refresh_token</JSONPath>
+    </Variable>
+    <Variable name="flow.expires_in">
+      <JSONPath>$.expires_in</JSONPath>
+    </Variable>
+  </JSONPayload>
+</ExtractVariables>

@@ -1,0 +1,9 @@
+<APIProxy name="generic-apigee-gateway">
+  <Description>OAuth Auto Refresh Gateway for Generic Application</Description>
+  <ProxyEndpoints>
+    <ProxyEndpoint>default</ProxyEndpoint>
+  </ProxyEndpoints>
+  <TargetEndpoints>
+    <TargetEndpoint>default</TargetEndpoint>
+  </TargetEndpoints>
+</APIProxy>

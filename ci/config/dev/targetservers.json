@@ -1,0 +1,9 @@
+{
+  "servers": [
+    {
+      "name": "sugarcrm-target",
+      "host": "nonprod.sugarcrm.com",
+      "port": 443
+    }
+  ]
+}

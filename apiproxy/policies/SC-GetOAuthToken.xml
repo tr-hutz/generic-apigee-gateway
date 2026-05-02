@@ -1,0 +1,25 @@
+<ServiceCallout name="SC-GetOAuthToken">
+  <Request>
+    <Set>
+      <Verb>POST</Verb>
+      <Path>/rest/v11_1/oauth2/token</Path>
+      <Headers>
+        <Header name="Content-Type">application/json</Header>
+      </Headers>
+      <Payload contentType="application/json">
+        {
+          "grant_type": "password",
+          "client_id": "{private.client_id}",
+          "client_secret": "{private.client_secret}",
+          "username": "{private.username}",
+          "password": "{private.password}",
+          "platform": "base"
+        }
+      </Payload>
+    </Set>
+  </Request>
+  <Response>oauthResponse</Response>
+  <HTTPTargetConnection>
+    <URL>https://your-sugar-instance</URL>
+  </HTTPTargetConnection>
+</ServiceCallout>

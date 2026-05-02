@@ -1,0 +1,6 @@
+<LookupCache name="LC-GetToken">
+  <CacheKey>
+    <KeyFragment>oauth.sugarcrm.token</KeyFragment>
+  </CacheKey>
+  <AssignTo>flow.cachedToken</AssignTo>
+</LookupCache>

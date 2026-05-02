@@ -1,0 +1,101 @@
+name: Apigee CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+env:
+  API_NAME: generic-gateway
+
+jobs:
+  build-deploy-dev:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install tools
+        run: |
+          npm i -g apigeecli jq
+
+      - name: Auth (GCP SA)
+        run: |
+          echo '${{ secrets.GCP_SA_KEY }}' > sa.json
+          export APIGEE_TOKEN=$(apigeecli token gen -a sa.json)
+          echo "APIGEE_TOKEN=$APIGEE_TOKEN" >> $GITHUB_ENV
+
+      - name: Bundle
+        run: bash ci/scripts/bundle.sh
+
+      - name: Apply KVM (dev)
+        run: bash ci/scripts/kvm.sh ${{ secrets.APIGEE_ENV_DEV }}
+
+      - name: Apply TargetServers (dev)
+        run: bash ci/scripts/targetservers.sh ${{ secrets.APIGEE_ENV_DEV }}
+
+      - name: Deploy (dev)
+        run: bash ci/scripts/deploy.sh ${{ secrets.APIGEE_ENV_DEV }}
+
+      - name: Smoke test (dev)
+        run: bash ci/scripts/smoke.sh ${{ secrets.DEV_BASE_URL }} ${{ secrets.DEV_API_KEY }}
+
+  promote-test:
+    needs: build-deploy-dev
+    runs-on: ubuntu-latest
+    environment: test
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: npm i -g apigeecli jq
+
+      - name: Auth
+        run: |
+          echo '${{ secrets.GCP_SA_KEY }}' > sa.json
+          export APIGEE_TOKEN=$(apigeecli token gen -a sa.json)
+          echo "APIGEE_TOKEN=$APIGEE_TOKEN" >> $GITHUB_ENV
+
+      - name: Apply KVM (test)
+        run: bash ci/scripts/kvm.sh ${{ secrets.APIGEE_ENV_TEST }}
+
+      - name: Apply TargetServers (test)
+        run: bash ci/scripts/targetservers.sh ${{ secrets.APIGEE_ENV_TEST }}
+
+      - name: Deploy (test)
+        run: bash ci/scripts/deploy.sh ${{ secrets.APIGEE_ENV_TEST }}
+
+  promote-prod:
+    needs: promote-test
+    runs-on: ubuntu-latest
+    environment:
+      name: prod
+      url: ${{ secrets.PROD_BASE_URL }}
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: npm i -g apigeecli jq
+
+      - name: Auth
+        run: |
+          echo '${{ secrets.GCP_SA_KEY }}' > sa.json
+          export APIGEE_TOKEN=$(apigeecli token gen -a sa.json)
+          echo "APIGEE_TOKEN=$APIGEE_TOKEN" >> $GITHUB_ENV
+
+      - name: Apply KVM (prod)
+        run: bash ci/scripts/kvm.sh ${{ secrets.APIGEE_ENV_PROD }}
+
+      - name: Apply TargetServers (prod)
+        run: bash ci/scripts/targetservers.sh ${{ secrets.APIGEE_ENV_PROD }}
+
+      - name: Deploy (prod)
+        run: bash ci/scripts/deploy.sh ${{ secrets.APIGEE_ENV_PROD }}
+
+      - name: Smoke test (prod)
+        run: bash ci/scripts/smoke.sh ${{ secrets.PROD_BASE_URL }} ${{ secrets.PROD_API_KEY }}

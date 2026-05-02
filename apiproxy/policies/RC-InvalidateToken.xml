@@ -1,0 +1,5 @@
+<InvalidateCache name="RC-InvalidateToken">
+  <CacheKey>
+    <KeyFragment>oauth.sugarcrm.token</KeyFragment>
+  </CacheKey>
+</InvalidateCache>

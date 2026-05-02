@@ -1,0 +1,9 @@
+<PopulateCache name="LC-PutToken">
+  <CacheKey>
+    <KeyFragment>oauth.sugarcrm.token</KeyFragment>
+  </CacheKey>
+  <ExpirySettings>
+    <TimeoutInSec ref="flow.cache.ttl"/>
+  </ExpirySettings>
+  <Source>flow.access_token</Source>
+</PopulateCache>

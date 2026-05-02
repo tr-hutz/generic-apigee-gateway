@@ -1,0 +1,11 @@
+<ExtractVariables name="EV-SetTokenVars">
+  <Source>oauthResponse</Source>
+  <JSONPayload>
+    <Variable name="flow.access_token">
+      <JSONPath>$.access_token</JSONPath>
+    </Variable>
+    <Variable name="flow.expires_in">
+      <JSONPath>$.expires_in</JSONPath>
+    </Variable>
+  </JSONPayload>
+</ExtractVariables>
